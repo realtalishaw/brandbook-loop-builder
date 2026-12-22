@@ -1,0 +1,9 @@
+# Progress
+
+Append one entry per turn. Do not edit old entries.
+
+## Entry Format
+
+```text
+YYYY-MM-DDTHH:mm:ssZ | session N | task T___ | status | summary | evidence
+```

@@ -1,0 +1,264 @@
+{
+  "project": "{{BRAND_NAME}} Brandbook Packet",
+  "created_at": "{{ISO_CREATED_AT}}",
+  "updated_at": "{{ISO_CREATED_AT}}",
+  "current_session": 1,
+  "tasks": [
+    {
+      "id": "T001",
+      "name": "Audit source assets and lock palette",
+      "description": "Confirm the brand logo/icon/color sources and document the approved palette, disallowed colors, and shade-generation method.",
+      "status": "pending",
+      "depends_on": [],
+      "order": 1,
+      "spec_ref": "spec/palette-and-tokens.md",
+      "acceptance_criteria": [
+        "All required source assets are found or blockers are recorded.",
+        "Approved palette hex values and disallowed colors are documented.",
+        "Token JSON/CSS files are created under the packet tokens folder."
+      ],
+      "verification": "manual + command review: record source paths, confirmed hex values, shade method, and any asset blockers in notes",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T002",
+      "name": "Create asset and imagegen plan",
+      "description": "Determine every image/mockup needed for the brandbook before generating anything.",
+      "status": "pending",
+      "depends_on": [
+        "T001"
+      ],
+      "order": 2,
+      "spec_ref": "spec/imagegen-asset-plan.md",
+      "acceptance_criteria": [
+        "`{{PACKET_DIR}}/asset-plan.md` exists.",
+        "The plan maps every page to required assets.",
+        "Every mockup family has an ImageGen prompt, inputs, output path, and verification checklist.",
+        "Browser/favicon mockups have separate planned light and dark raster outputs.",
+        "No application mockup is planned as HTML/CSS, SVG, canvas, or deterministic UI rendering."
+      ],
+      "verification": "manual review: inspect asset-plan.md and record planned mockup list plus generation order in notes",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T003",
+      "name": "Create business card mockup",
+      "description": "Create the business card mockup asset using approved logo and palette.",
+      "status": "pending",
+      "depends_on": [
+        "T002"
+      ],
+      "order": 3,
+      "spec_ref": "spec/imagegen-asset-plan.md",
+      "acceptance_criteria": [
+        "A raster business card mockup is saved under the packet mockups folder.",
+        "The logo is recognizable and not materially distorted.",
+        "Visual QA evidence is recorded."
+      ],
+      "verification": "visual review + file check: record dimensions, prompt/method, logo fidelity, palette notes, and final path",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T004",
+      "name": "Create billboard mockup",
+      "description": "Create a high-visibility billboard mockup using approved brand assets.",
+      "status": "pending",
+      "depends_on": [
+        "T003"
+      ],
+      "order": 4,
+      "spec_ref": "spec/imagegen-asset-plan.md",
+      "acceptance_criteria": [
+        "A raster billboard mockup is saved under the packet mockups folder.",
+        "Text/logo are legible at page scale.",
+        "Visual QA evidence is recorded."
+      ],
+      "verification": "visual review + file check: record dimensions, prompt/method, text legibility, palette notes, and final path",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T005",
+      "name": "Create light and dark favicon/browser mockups",
+      "description": "Create separate light and dark browser/favicon mockups with built-in ImageGen using approved brand assets.",
+      "status": "pending",
+      "depends_on": [
+        "T004"
+      ],
+      "order": 5,
+      "spec_ref": "spec/imagegen-asset-plan.md",
+      "acceptance_criteria": [
+        "Separate light and dark raster favicon/browser mockup assets are saved under the packet mockups folder.",
+        "Both mockups are created with built-in ImageGen, not HTML/CSS, SVG, canvas, or deterministic UI rendering.",
+        "The favicon/icon and brand lockup are clear and recognizable at page scale.",
+        "ImageGen prompts, references, and visual QA are recorded."
+      ],
+      "verification": "visual review + file check: record dimensions, source/method, and final path",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T006",
+      "name": "Create social profile mockups",
+      "description": "Create Twitter/X and LinkedIn mockups with built-in ImageGen using approved icon/logo usage.",
+      "status": "pending",
+      "depends_on": [
+        "T005"
+      ],
+      "order": 6,
+      "spec_ref": "spec/imagegen-asset-plan.md",
+      "acceptance_criteria": [
+        "ImageGen-created raster social profile mockups are saved under the packet mockups folder.",
+        "No social mockup is created with HTML/CSS, SVG, canvas, or deterministic UI rendering.",
+        "Brand name, handle, and profile copy are correct if visible.",
+        "Visual QA evidence is recorded."
+      ],
+      "verification": "visual review + file check: record dimensions, prompt/method, text accuracy, and final paths",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T007",
+      "name": "Create apparel and merchandise mockups",
+      "description": "Create T-shirt and merchandise mockups with built-in ImageGen using approved logo/icon usage.",
+      "status": "pending",
+      "depends_on": [
+        "T006"
+      ],
+      "order": 7,
+      "spec_ref": "spec/imagegen-asset-plan.md",
+      "acceptance_criteria": [
+        "ImageGen-created raster apparel and merchandise mockups are saved under the packet mockups folder.",
+        "Logo/icon usage is correct and physically integrated.",
+        "Visual QA evidence is recorded."
+      ],
+      "verification": "visual review + file check: record dimensions, prompt/method, logo fidelity, and final paths",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T008",
+      "name": "Create brandbook source",
+      "description": "Create the HTML/CSS or document source for all requested brandbook pages.",
+      "status": "pending",
+      "depends_on": [
+        "T007"
+      ],
+      "order": 8,
+      "spec_ref": "spec/page-outline.md",
+      "acceptance_criteria": [
+        "Source contains every requested page.",
+        "Every page references local assets.",
+        "No copied reference-brand names or off-palette UI colors appear."
+      ],
+      "verification": "command + manual review: record page count, local asset resolution, forbidden term check, and palette check",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T009",
+      "name": "Compute WCAG matrix",
+      "description": "Calculate WCAG contrast ratios and embed them in the brandbook.",
+      "status": "pending",
+      "depends_on": [
+        "T008"
+      ],
+      "order": 9,
+      "spec_ref": "spec/palette-and-tokens.md",
+      "acceptance_criteria": [
+        "WCAG contrast data is saved under tokens.",
+        "The brandbook includes a compliance matrix and recommended pairings.",
+        "AA thresholds are documented."
+      ],
+      "verification": "command review: record matrix cell count, approved pair count, and source/token paths",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T010",
+      "name": "Render PDF and previews",
+      "description": "Render the brandbook PDF, source previews, and PDF-rendered previews.",
+      "status": "pending",
+      "depends_on": [
+        "T009"
+      ],
+      "order": 10,
+      "spec_ref": "spec/pdf-production.md",
+      "acceptance_criteria": [
+        "Final PDF exists and has expected page count.",
+        "Source previews exist for every page.",
+        "PDF-rendered previews exist for every page.",
+        "Key pages are visually inspected."
+      ],
+      "verification": "pdfinfo/pypdf + visual review: record PDF bytes, page count, preview count, and inspected pages",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T011",
+      "name": "Write DESIGN.md",
+      "description": "Document the design system and tokens used in the final PDF.",
+      "status": "pending",
+      "depends_on": [
+        "T010"
+      ],
+      "order": 11,
+      "spec_ref": "spec/design-md.md",
+      "acceptance_criteria": [
+        "`{{PACKET_DIR}}/DESIGN.md` exists.",
+        "It documents logo rules, palette, typography, components, WCAG pairings, mockups, and caveats.",
+        "Local links resolve."
+      ],
+      "verification": "manual + command review: record sections, resolved links, and caveats in notes",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    },
+    {
+      "id": "T012",
+      "name": "Final packet verification and handoff",
+      "description": "Run final checks, update logs, and prepare handoff summary.",
+      "status": "pending",
+      "depends_on": [
+        "T011"
+      ],
+      "order": 12,
+      "spec_ref": "spec/verification.md",
+      "acceptance_criteria": [
+        "All prior tasks are complete with evidence in notes.",
+        "The final packet contains PDF, DESIGN.md, source files, mockups, page previews, asset plan, and tokens.",
+        "Final audit evidence is saved.",
+        "A concise handoff summary lists final paths and any remaining caveats."
+      ],
+      "verification": "manual + command review: record audit path, final file tree, status, and known caveats",
+      "subtasks": [],
+      "notes": "",
+      "created_at": "{{ISO_CREATED_AT}}",
+      "updated_at": "{{ISO_CREATED_AT}}"
+    }
+  ]
+}
