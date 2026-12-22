@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brandbook Loop Builder"
+  short_description: "Build a 19-page brand guide from your logo, icon and colors"
+  default_prompt: "Use $brandbook-loop-builder to create a 19-page brand guide from my existing logo, icon, and color palette."

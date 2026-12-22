@@ -1,6 +1,6 @@
 ---
 name: brandbook-loop-builder
-description: Create a reusable loop-backed brandbook generation workflow and brandbook packet from existing brand inputs. Use when the user asks to make a brandbook, brand guide, brand kit packet, identity PDF, design-system guide, logo-usage guide, or mockup-heavy brandbook and already has, or can point to, a logo, icon/mark, and color palette. Also use when the user wants the brandbook process turned into an autonomous GOAL.md/tasks.json loop.
+description: Build a 19-page brand guide from an approved logo, icon and color palette. Use for brand kits, brandbooks, logo guidelines and visual identity PDFs. Includes application mockups, design tokens, contrast checks, DESIGN.md and a resumable workflow with GOAL.md and tasks.json.
 ---
 
 # Brandbook Loop Builder
